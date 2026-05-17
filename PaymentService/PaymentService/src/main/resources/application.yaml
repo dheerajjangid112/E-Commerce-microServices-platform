@@ -1,0 +1,21 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: Payment-service
+  
+  config:
+    import: optional:configserver:http://localhost:9296
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/productdb
+    username: root
+    password: 1234567890
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+  
